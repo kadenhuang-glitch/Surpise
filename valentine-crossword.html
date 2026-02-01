@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Special Crossword For You 💕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --snoopy-red: #c62828;
+      --snoopy-yellow: #fdd835;
+      --snoopy-black: #1a1a1a;
+      --snoopy-white: #fefefe;
+      --heart-pink: #ff6b9d;
+      --soft-cream: #fff8e7;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--soft-cream);
+      font-family: 'Fredoka', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Floating hearts background */
+    .hearts-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      font-size: 24px;
+      opacity: 0.3;
+      animation: floatHeart 15s infinite ease-in-out;
+    }
+
+    @keyframes floatHeart {
+      0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.3; }
+      90% { opacity: 0.3; }
+      100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    /* Snoopy illustration area */
+    .snoopy-scene {
+      position: relative;
+      height: 280px;
+      margin-bottom: 20px;
+    }
+
+    .snoopy-container {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: snoopdance 3s ease-in-out infinite;
+    }
+
+    @keyframes snoopdance {
+      0%, 100% { transform: translateX(-50%) rotate(-2deg); }
+      50% { transform: translateX(-50%) rotate(2deg) translateY(-8px); }
+    }
+
+    .snoopy-svg {
+      width: 200px;
+      height: 250px;
+    }
+
+    .snoopy-body-main {
+      fill: #ffffff;
+      stroke: #1a1a1a;
+      stroke-width: 3;
+    }
+
+    .snoopy-black {
+      fill: #1a1a1a;
+    }
+
+    .snoopy-red {
+      fill: #c62828;
+    }
+
+    .big-heart {
+      animation: heartbeat 1s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    .woodstock-bird {
+      animation: woodstockBounce 0.8s ease-in-out infinite;
+    }
+
+    @keyframes woodstockBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .snoopy-tail {
+      animation: wagTail 0.4s ease-in-out infinite;
+      transform-origin: bottom;
+    }
+
+    @keyframes wagTail {
+      0%, 100% { transform: rotate(-10deg); }
+      50% { transform: rotate(10deg); }
+    }
+
+    .love-text {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 14px;
+      fill: var(--heart-pink);
+      animation: fadeInOut 2s ease-in-out infinite;
+    }
+
+    @keyframes fadeInOut {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    .floating-hearts-snoopy {
+      animation: floatUp 2s ease-in-out infinite;
+    }
+
+    .floating-hearts-snoopy:nth-child(2) { animation-delay: 0.3s; }
+    .floating-hearts-snoopy:nth-child(3) { animation-delay: 0.6s; }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-30px) scale(0.5); }
+    }
+
+    .title {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 2.5rem;
+      color: var(--snoopy-red);
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 0 var(--snoopy-yellow);
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--snoopy-black);
+      margin-bottom: 30px;
+      opacity: 0.8;
+    }
+
+    /* Crossword Grid */
+    .crossword-wrapper {
+      display: inline-block;
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 
+        0 10px 40px rgba(198, 40, 40, 0.15),
+        0 0 0 4px var(--snoopy-red),
+        0 0 0 8px var(--snoopy-yellow);
+      margin-bottom: 30px;
+    }
+
+    .crossword {
+      display: grid;
+      gap: 3px;
+      justify-content: center;
+    }
+
+    .cell {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.5rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+    }
+
+    .cell.filled {
+      background: var(--snoopy-white);
+      border: 2px solid var(--snoopy-black);
+      color: transparent;
+      cursor: pointer;
+    }
+
+    .cell.filled:hover {
+      transform: scale(1.1);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .cell.filled.revealed {
+      color: var(--snoopy-black);
+      background: linear-gradient(135deg, #fff 0%, #ffe0e9 100%);
+      animation: popIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    .cell.filled.heart-cell.revealed {
+      color: var(--heart-pink);
+    }
+
+    .cell.empty {
+      background: transparent;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0) rotate(-180deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    /* Clues */
+    .clues {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 30px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .clue {
+      background: white;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 2px solid var(--snoopy-yellow);
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.2s;
+    }
+
+    .clue:hover {
+      transform: translateY(-2px);
+    }
+
+    .clue-number {
+      font-weight: 600;
+      color: var(--snoopy-red);
+      margin-right: 8px;
+    }
+
+    /* Button */
+    .reveal-btn {
+      background: linear-gradient(135deg, var(--snoopy-red) 0%, #e53935 100%);
+      color: white;
+      border: none;
+      padding: 18px 50px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 
+        0 6px 0 #8e0000,
+        0 10px 20px rgba(198, 40, 40, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reveal-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 
+        0 9px 0 #8e0000,
+        0 15px 30px rgba(198, 40, 40, 0.4);
+    }
+
+    .reveal-btn:active {
+      transform: translateY(3px);
+      box-shadow: 
+        0 3px 0 #8e0000,
+        0 5px 10px rgba(198, 40, 40, 0.3);
+    }
+
+    .reveal-btn::before {
+      content: '💕';
+      position: absolute;
+      left: 20px;
+      animation: wiggle 1s ease-in-out infinite;
+    }
+
+    .reveal-btn::after {
+      content: '💕';
+      position: absolute;
+      right: 20px;
+      animation: wiggle 1s ease-in-out infinite 0.5s;
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-10deg); }
+      50% { transform: rotate(10deg); }
+    }
+
+    /* Celebration */
+    .celebration {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .celebration.active {
+      display: block;
+    }
+
+    .confetti {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      animation: fall 3s ease-out forwards;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* Final message */
+    .final-message {
+      display: none;
+      margin-top: 30px;
+      padding: 25px;
+      background: linear-gradient(135deg, #fff 0%, #ffe8ec 100%);
+      border-radius: 20px;
+      border: 3px dashed var(--heart-pink);
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    .final-message.show {
+      display: block;
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .final-message h2 {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 2rem;
+      color: var(--snoopy-red);
+      margin-bottom: 10px;
+    }
+
+    .final-message p {
+      font-size: 1.2rem;
+      color: var(--snoopy-black);
+    }
+
+    .woodstock {
+      font-size: 50px;
+      display: inline-block;
+      animation: bounce 0.6s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .title { font-size: 1.8rem; }
+      .cell { width: 28px; height: 28px; font-size: 1rem; }
+      .crossword-wrapper { padding: 15px; }
+      .reveal-btn { padding: 15px 40px; font-size: 1.1rem; }
+      .snoopy-scene { height: 220px; }
+      .snoopy-svg { width: 160px; height: 200px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-bg" id="heartsBg"></div>
+  <div class="celebration" id="celebration"></div>
+
+  <div class="container">
+    <div class="snoopy-scene">
+      <div class="snoopy-container">
+        <svg class="snoopy-svg" viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg">
+          <!-- Floating hearts above Snoopy -->
+          <g class="floating-hearts-snoopy">
+            <text x="160" y="30" font-size="16">💕</text>
+          </g>
+          <g class="floating-hearts-snoopy">
+            <text x="175" y="50" font-size="12">❤️</text>
+          </g>
+          <g class="floating-hearts-snoopy">
+            <text x="150" y="45" font-size="10">💗</text>
+          </g>
+          
+          <!-- Woodstock (little yellow bird) -->
+          <g class="woodstock-bird">
+            <!-- Body -->
+            <ellipse cx="165" cy="85" rx="12" ry="10" fill="#fdd835" stroke="#1a1a1a" stroke-width="2"/>
+            <!-- Head -->
+            <circle cx="172" cy="75" r="8" fill="#fdd835" stroke="#1a1a1a" stroke-width="2"/>
+            <!-- Beak -->
+            <polygon points="180,75 188,73 180,77" fill="#ff9800" stroke="#1a1a1a" stroke-width="1"/>
+            <!-- Eye -->
+            <circle cx="175" cy="73" r="2" fill="#1a1a1a"/>
+            <!-- Hair/feathers -->
+            <path d="M168,67 Q170,60 172,67" stroke="#1a1a1a" stroke-width="2" fill="none"/>
+            <path d="M172,65 Q174,58 176,65" stroke="#1a1a1a" stroke-width="2" fill="none"/>
+            <!-- Wing -->
+            <ellipse cx="160" cy="85" rx="5" ry="4" fill="#fbc02d" stroke="#1a1a1a" stroke-width="1"/>
+            <!-- Feet -->
+            <path d="M162,95 L160,105 M165,95 L167,105" stroke="#ff9800" stroke-width="2"/>
+            <!-- Little heart -->
+            <text x="182" y="65" font-size="10">💕</text>
+          </g>
+          
+          <!-- Snoopy's tail -->
+          <g class="snoopy-tail">
+            <ellipse cx="40" cy="175" rx="8" ry="20" fill="white" stroke="#1a1a1a" stroke-width="3" transform="rotate(-30 40 175)"/>
+          </g>
+          
+          <!-- Snoopy's body -->
+          <ellipse cx="80" cy="185" rx="45" ry="50" class="snoopy-body-main"/>
+          
+          <!-- Snoopy's back legs -->
+          <ellipse cx="55" cy="225" rx="20" ry="12" class="snoopy-body-main"/>
+          <ellipse cx="100" cy="225" rx="20" ry="12" class="snoopy-body-main"/>
+          
+          <!-- Snoopy's front legs/arms holding heart -->
+          <ellipse cx="50" cy="165" rx="12" ry="25" class="snoopy-body-main" transform="rotate(30 50 165)"/>
+          <ellipse cx="110" cy="165" rx="12" ry="25" class="snoopy-body-main" transform="rotate(-30 110 165)"/>
+          
+          <!-- Big heart Snoopy is holding -->
+          <g class="big-heart">
+            <path d="M80,130 
+                     C80,115 60,105 50,115 
+                     C40,125 40,140 50,155 
+                     L80,185 
+                     L110,155 
+                     C120,140 120,125 110,115 
+                     C100,105 80,115 80,130 Z" 
+                  fill="#ff6b9d" stroke="#c62828" stroke-width="3"/>
+            <text x="65" y="155" font-family="Patrick Hand" font-size="14" fill="white" font-weight="bold">LOVE</text>
+          </g>
+          
+          <!-- Snoopy's collar -->
+          <rect x="55" y="108" width="50" height="10" rx="3" fill="#c62828" stroke="#1a1a1a" stroke-width="2"/>
+          
+          <!-- Snoopy's head -->
+          <ellipse cx="80" cy="85" rx="35" ry="30" class="snoopy-body-main"/>
+          
+          <!-- Snoopy's snout -->
+          <ellipse cx="45" cy="85" rx="30" ry="18" class="snoopy-body-main"/>
+          
+          <!-- Snoopy's nose -->
+          <ellipse cx="20" cy="80" rx="10" ry="8" class="snoopy-black"/>
+          
+          <!-- Snoopy's ear -->
+          <ellipse cx="105" cy="55" rx="18" ry="35" class="snoopy-black" transform="rotate(15 105 55)"/>
+          
+          <!-- Snoopy's eye -->
+          <circle cx="60" cy="75" r="4" class="snoopy-black"/>
+          
+          <!-- Snoopy's happy closed eyes (curved line) -->
+          <path d="M55,72 Q60,68 65,72" stroke="#1a1a1a" stroke-width="3" fill="none"/>
+          
+          <!-- Snoopy's smile -->
+          <path d="M30,95 Q45,110 60,95" stroke="#1a1a1a" stroke-width="3" fill="none"/>
+          
+          <!-- Snoopy's spots -->
+          <ellipse cx="95" cy="170" rx="8" ry="6" class="snoopy-black" opacity="0.3"/>
+        </svg>
+      </div>
+    </div>
+
+    <h1 class="title">🐾 A Special Puzzle For You 🐾</h1>
+    <p class="subtitle">Solve the crossword to reveal a secret message!</p>
+
+    <div class="crossword-wrapper">
+      <div class="crossword" id="crossword"></div>
+    </div>
+
+    <div class="clues">
+      <div class="clue"><span class="clue-number">1.</span> Opposite of "won't"</div>
+      <div class="clue"><span class="clue-number">2.</span> The person reading this!</div>
+      <div class="clue"><span class="clue-number">3.</span> To exist</div>
+      <div class="clue"><span class="clue-number">4.</span> Belonging to me</div>
+      <div class="clue"><span class="clue-number">5.</span> February 14th sweetheart</div>
+    </div>
+
+    <button class="reveal-btn" id="revealBtn" onclick="revealAll()">
+      Click to Reveal! 
+    </button>
+
+    <div class="final-message" id="finalMessage">
+      <span class="woodstock">🐥</span>
+      <h2>Will You Be My Valentine? 💕</h2>
+      <p>You make my heart do a happy dance, just like Snoopy!</p>
+      <span class="woodstock">🐥</span>
+    </div>
+  </div>
+
+  <script>
+    // Crossword layout - creating a cute pattern
+    // The message: WILL YOU BE MY VALENTINE :)
+    const grid = [
+      ['', '', '', 'W', '', '', '', '', '', '', '', ''],
+      ['', '', '', 'I', '', '', '', '', '', '', '', ''],
+      ['', '', '', 'L', '', '', '', '', '', '', '', ''],
+      ['', '', '', 'L', '', '', '', '', '', '', '', ''],
+      ['', '', '', '', '', '', '', '', '', '', '', ''],
+      ['', 'Y', 'O', 'U', '', '', '', '', '', '', '', ''],
+      ['', '', '', '', '', '', '', '', '', '', '', ''],
+      ['', '', '', 'B', 'E', '', '', '', '', '', '', ''],
+      ['', '', '', '', '', '', '', '', '', '', '', ''],
+      ['', '', '', 'M', 'Y', '', '', '', '', '', '', ''],
+      ['', '', '', '', '', '', '', '', '', '', '', ''],
+      ['V', 'A', 'L', 'E', 'N', 'T', 'I', 'N', 'E', '', '', ''],
+      ['', '', '', '', '', '', '', '', '', '', '', ''],
+      ['', '', '', '', ':)', '', '', '', '', '', '', ''],
+    ];
+
+    const crossword = document.getElementById('crossword');
+    const cols = 12;
+    const rows = grid.length;
+
+    crossword.style.gridTemplateColumns = `repeat(${cols}, 40px)`;
+
+    // Create grid
+    let cellIndex = 0;
+    grid.forEach((row, rowIdx) => {
+      row.forEach((cell, colIdx) => {
+        const div = document.createElement('div');
+        div.className = 'cell';
+        
+        if (cell !== '') {
+          div.className += ' filled';
+          div.dataset.letter = cell;
+          div.dataset.index = cellIndex++;
+          
+          if (cell === ':)') {
+            div.className += ' heart-cell';
+          }
+          
+          div.addEventListener('click', () => {
+            if (!div.classList.contains('revealed')) {
+              div.classList.add('revealed');
+              div.textContent = cell;
+            }
+          });
+        } else {
+          div.className += ' empty';
+        }
+        
+        crossword.appendChild(div);
+      });
+    });
+
+    // Reveal all function
+    function revealAll() {
+      const cells = document.querySelectorAll('.cell.filled');
+      cells.forEach((cell, index) => {
+        setTimeout(() => {
+          cell.classList.add('revealed');
+          cell.textContent = cell.dataset.letter;
+        }, index * 80);
+      });
+
+      // Show celebration after all letters
+      setTimeout(() => {
+        createCelebration();
+        document.getElementById('finalMessage').classList.add('show');
+      }, cells.length * 80 + 300);
+    }
+
+    // Create floating hearts background
+    function createHearts() {
+      const container = document.getElementById('heartsBg');
+      const hearts = ['❤️', '💕', '💗', '💖', '🩷'];
+      
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'floating-heart';
+        heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.animationDelay = Math.random() * 15 + 's';
+        heart.style.animationDuration = (15 + Math.random() * 10) + 's';
+        container.appendChild(heart);
+      }
+    }
+
+    // Create celebration confetti
+    function createCelebration() {
+      const container = document.getElementById('celebration');
+      container.classList.add('active');
+      const colors = ['#c62828', '#fdd835', '#ff6b9d', '#fff', '#e91e63'];
+      const shapes = ['❤️', '💕', '🎉', '✨', '💖'];
+
+      for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.animationDelay = Math.random() * 2 + 's';
+        confetti.style.fontSize = (15 + Math.random() * 20) + 'px';
+        container.appendChild(confetti);
+      }
+
+      // Clean up after animation
+      setTimeout(() => {
+        container.innerHTML = '';
+        container.classList.remove('active');
+      }, 5000);
+    }
+
+    // Initialize
+    createHearts();
+  </script>
+</body>
+</html>
